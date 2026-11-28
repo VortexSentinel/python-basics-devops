@@ -1,0 +1,6 @@
+===== Server Report =====
+Total Events   : 3
+Info Events    : 1
+Warning Events : 1
+Error Events   : 1
+=========================

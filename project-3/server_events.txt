@@ -1,0 +1,3 @@
+INFO web-1 started
+ERROR db-1 disk full
+WARN cache-1 response slow
