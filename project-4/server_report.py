@@ -32,19 +32,24 @@ def get_metrics(disk_path):
     }
 
 def build_report(limits, metrics, disk_path):
-    # Start with a title and the path measured for disk usage
+    # Start with a title, measured path, and healthy assumption
     report_lines = ["LOCAL SERVER HEALTH REPORT", f"Disk path: {disk_path}"]
+    overall_status = "HEALTHY"
 
-    # Compare each live reading with its matching limit
+    # Change the overall state if any metric reaches its limit
     for metric_name in CHECKS:
         metric_value = metrics[metric_name]
         if metric_value >= limits[metric_name]:
             status = "Over limit"
+            overall_status = "WARNING"
         else:
             status = "Within limit"
         report_lines.append(
             f"{metric_name.upper()}: {metric_value:.1f}% - {status}"
         )
+
+    # Add one summary after all metric checks finish
+    report_lines.append(f"Overall: {overall_status}")
     return report_lines
 
 def save_report(report_lines):
